@@ -96,10 +96,24 @@ public:
             temp = temp -> next;
         }
 
-        Node* temp2 = temp -> next;
+        ttemp -> next = temp -> next;
         temp -> next = ttemp;
-        ttemp -> next = temp2;
+    }
 
+    void search(int key){
+        Node* temp = head;
+        int index = 0;
+        while(temp != NULL){
+            
+            if(temp -> data == key){
+                cout << index << endl;
+                return;
+            }
+            index++;
+            temp = temp -> next;
+        }
+
+        cout << "Data not found" << endl;
     }
 };
 
@@ -127,5 +141,7 @@ int main(){
     l1.insert(9, 2);
 
     l1.show_list();
+
+    l1.search(9);
     return 0;
 }
