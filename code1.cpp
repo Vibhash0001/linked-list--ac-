@@ -143,6 +143,22 @@ public:
         }
          cout << "Middle element: " << slow -> data << endl;
     }
+
+    void hasCycle(){
+        Node* slow = head;
+        Node* fast = head;
+
+       while((fast != NULL) && (fast -> next != NULL)){
+            slow = slow -> next;
+            fast = fast -> next -> next;
+
+            if(slow == fast){
+                cout << "True" << endl;
+                return;
+            }
+        }
+        cout << "False" << endl;
+    }
     
 };
 
@@ -174,8 +190,10 @@ int main(){
     // l1.search(9);
     // l1.middle();
 
-    l1.reverse();
-    l1.show_list();
+    // l1.reverse();
+    // l1.show_list();
+
+    l1.hasCycle();
 
     return 0;
 }
