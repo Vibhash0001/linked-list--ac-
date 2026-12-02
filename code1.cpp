@@ -115,6 +115,26 @@ public:
 
         cout << "Data not found" << endl;
     }
+
+    
+
+    void reverse(){
+
+        Node* prev = NULL;
+        Node* curr = head;
+
+        while(curr != NULL){
+            Node* next = curr -> next;
+            curr -> next = prev;
+            prev = curr;
+            curr = next;
+        }
+
+        // delete curr;
+        head = prev;
+        // delete prev;
+    }
+    
 };
 
 
@@ -138,10 +158,15 @@ int main(){
     // l1.pop_back();
     // l1.pop_back();
 
-    l1.insert(9, 2);
+    // l1.insert(9, 2);
 
     l1.show_list();
 
-    l1.search(9);
+    // l1.search(9);
+    // l1.middle();
+
+    l1.reverse();
+    l1.show_list();
+
     return 0;
 }
