@@ -116,8 +116,6 @@ public:
         cout << "Data not found" << endl;
     }
 
-    
-
     void reverse(){
 
         Node* prev = NULL;
@@ -133,6 +131,17 @@ public:
         // delete curr;
         head = prev;
         // delete prev;
+    }
+
+    void middle(){
+        Node* slow = head;
+        Node* fast = head;
+
+        while((fast != NULL) && (fast -> next != NULL)){
+            slow = slow -> next;
+            fast = fast -> next -> next;
+        }
+         cout << "Middle element: " << slow -> data << endl;
     }
     
 };
