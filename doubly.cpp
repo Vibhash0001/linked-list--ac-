@@ -35,12 +35,34 @@ public:
         }
     }
 
+    void push_back(int val){
+        Node* temp = head;
+        while(temp -> next != NULL){
+            temp = temp -> next;
+        }
+        temp -> next = new Node(val);
+        tail = temp -> next;
+        temp -> next -> prev = temp;
+    }
+
     void show_list(){
         Node* temp = head;
 
+        cout << "NULL -> ";
         while(temp != NULL){
             cout << temp -> data << " -> ";
             temp = temp -> next;
+        }
+        cout << "NULL" << endl;
+    }
+
+    void show_reverse(){
+        Node* temp = tail;
+
+        cout << "NULL -> ";
+        while(temp != NULL){
+            cout << temp -> data << " -> ";
+            temp = temp -> prev;
         }
         cout << "NULL" << endl;
     }
@@ -54,6 +76,9 @@ int main(){
     dll.push_front(1);
     dll.push_front(2);
     dll.push_front(3);
+    dll.push_back(9);
+    dll.push_back(8);
+    dll.push_back(7);
 
     dll.show_list();
 
