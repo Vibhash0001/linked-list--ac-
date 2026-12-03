@@ -45,6 +45,39 @@ public:
         temp -> next -> prev = temp;
     }
 
+    void pop_front(){
+        if(head == NULL){
+            cout << "error!!!" << endl;
+            return;
+        }
+        Node* temp = head;
+        head = head -> next;
+
+        if(head != NULL){
+            head -> prev = NULL;
+        }
+
+        temp -> next = NULL;
+        delete temp;
+    }
+
+    void pop_back(){
+        if(tail == NULL){
+            cout << "error!!!, dll is empty!!!" << endl;
+            return ;
+        }
+
+        Node* temp = tail;
+        tail = tail -> prev;
+
+        if(tail != NULL){
+            tail -> next = NULL;
+        }
+
+        temp -> prev = NULL;
+        delete temp;
+    }
+
     void show_list(){
         Node* temp = head;
 
@@ -80,6 +113,11 @@ int main(){
     dll.push_back(8);
     dll.push_back(7);
 
+    dll.show_list();
+
+    dll.pop_back();
+
+    dll.show_reverse();
     dll.show_list();
 
     return 0;
